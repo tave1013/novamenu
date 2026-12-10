@@ -144,7 +144,7 @@ function GoogleCard() {
         {tr("pizzeria vicino a me")}
       </div>
       <div className="mt-4 grid grid-cols-3 gap-1.5 overflow-hidden rounded-[16px]">
-        {["/images/settori/ristorante-sm.webp", "/images/settori/pasticceria-sm.webp", "/images/settori/panetteria-sm.webp"].map((s) => (
+        {["/images/settori/ristorante-sm.webp", "/images/servizi/online-vini.webp", "/images/servizi/online-vitello.webp"].map((s) => (
           // eslint-disable-next-line @next/next/no-img-element
           <img key={s} src={s} alt="" className="aspect-square h-full w-full object-cover" />
         ))}

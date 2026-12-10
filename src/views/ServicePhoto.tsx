@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Breadcrumbs, Faq, Hl, JsonLd } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { ArtSplit, Mosaic4, Packages, PhotoSlot, Portfolio, SectionHead, Steps } from "@/components/Servizi";
+import { ArtSplit, FourUses, Packages, PhotoSlot, Portfolio, SectionHead, Steps } from "@/components/Servizi";
 import { site } from "@/config/site";
 import { pageMeta } from "@/config/seo";
 import { lp } from "@/i18n/link";
@@ -83,7 +83,7 @@ export default function FotoVideoPage() {
               </div>
             </div>
             <div className="anim-fade-up relative" style={{ animationDelay: "200ms" }}>
-              <PhotoSlot src="/images/servizi/foto-01-set.webp" alt={tr("Una fotografa scatta dall'alto i piatti disposti su un tavolo del locale, con la luce da studio accanto")} label={tr("Foto 1 · Il set fotografico nel locale")} className="aspect-[4/5] rounded-[28px]" />
+              <PhotoSlot src="/images/servizi/foto-01-set.webp" alt={tr("Una fotografa scatta un cliente a tavola mentre taglia la pizza, in sala, con la luce da studio accanto")} label={tr("Foto 1 · Il set fotografico nel locale")} className="aspect-[4/5] rounded-[28px]" />
               <div className="absolute -left-4 top-10 hidden rounded-[18px] border border-line bg-white px-4 py-3 shadow-[0_18px_40px_-24px_rgba(0,0,0,.35)] md:block">
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">{tr("Nel tuo locale")}</p>
                 <p className="mt-1 text-[14.5px] font-medium text-ink">{tr("Luci, sfondi e set li portiamo noi")}</p>
@@ -98,7 +98,7 @@ export default function FotoVideoPage() {
         <div className="wrap">
           <SectionHead eyebrow={tr("Un servizio, quattro usi")} title={<Hl text={tr("Le stesse foto lavorano per te ovunque.")} word={tr("ovunque")} />} text={tr("Uno shooting fatto bene diventa il menu, la vetrina sulle app di consegna, i post della settimana e la scheda Google.")} />
           <div className="mt-10">
-            <Mosaic4 src="/images/servizi/foto-02-tavola.webp" placeholder={tr("Foto 2 · Una tavola vista dall'alto, formato panoramico 3:1")} alt={tr("Una tavola con quattro piatti vista dall'alto, divisa in quattro schede")} labels={[tr("Menu digitale"), tr("App di consegna"), tr("Instagram e Facebook"), tr("Google e TripAdvisor")]} />
+            <FourUses src="/images/servizi/foto-02-usi.webp" gallery={["/images/servizi/foto-02-usi-g1.webp", "/images/servizi/foto-02-usi-g2.webp"]} alt={tr("Lo stesso piatto, arrosto di vitello con patate al forno, usato nel menu digitale, su un'app di consegna, in un post social e nella scheda Google del locale")} />
           </div>
         </div>
       </section>
@@ -115,7 +115,7 @@ export default function FotoVideoPage() {
         />
         <ArtSplit
           side="left"
-          visual={<PhotoSlot src="/images/servizi/foto-04-stagione.webp" alt={tr("Un nuovo piatto di stagione impiattato su un tavolo di legno")} label={tr("Foto 4 · Un piatto di stagione")} className="aspect-[4/3] rounded-[24px]" />}
+          visual={<PhotoSlot src="/images/servizi/foto-04-stagione.webp" alt={tr("Una battuta di carne cruda con scaglie di tartufo nero e un ciuffo di burrata, in un piatto bianco su un tavolo di legno scuro")} label={tr("Foto 4 · Un piatto di stagione")} className="aspect-[4/3] rounded-[24px]" />}
           eyebrow={tr("Menu di stagione")}
           title={tr("Nuovo piatto in carta? Lo fotografiamo prima che arrivi in sala.")}
           text={tr("Ogni volta che cambi menu, in primavera, in estate o per le feste, torniamo a fotografare solo le novità. Il tuo menu resta sempre aggiornato, anche nelle immagini.")}

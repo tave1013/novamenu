@@ -66,40 +66,104 @@ export function ArtSplit({ visual, side = "left", eyebrow, title, text, points, 
   );
 }
 
-/** Una sola foto divisa in quattro schede. */
-export function Mosaic4({ src, alt, labels, placeholder }: { src: string; alt: string; labels: string[]; placeholder?: string }) {
-  if (!exists(src)) {
-    return (
-      <div>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-          {labels.map((l) => (
-            <div key={l} className="relative aspect-[3/4] overflow-hidden rounded-[22px]" style={{ background: "radial-gradient(120% 90% at 30% 20%, #f3efe6 0%, #e9e2d4 45%, #d9cfbd 100%)" }}>
-              <span className="absolute bottom-4 left-4 right-4 text-[15px] font-medium text-ink">{l}</span>
+/** La stessa foto in quattro posti: menu digitale, app di consegna, social e scheda Google (con altri due piatti in galleria). */
+export function FourUses({ src, gallery, alt }: { src: string; /** Due foto di altri piatti per la galleria della scheda Google. */ gallery: [string, string]; alt: string }) {
+  const small = src.replace(/\.webp$/, "-sm.webp");
+  const Pic = ({ className = "", pos }: { className?: string; pos?: string }) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} srcSet={`${small} 600w, ${src} 1200w`} sizes="(min-width: 768px) 280px, 46vw" alt="" loading="lazy" decoding="async" className={`block w-full object-cover ${className}`} style={pos ? { objectPosition: pos } : undefined} />
+  );
+  const card = "w-full overflow-hidden rounded-[14px] bg-white shadow-[0_18px_40px_-24px_rgba(0,0,0,.35)]";
+  const dish = tr("Arrosto di vitello");
+  const uses = [
+    {
+      label: tr("Menu digitale"),
+      mock: (
+        <div className={card}>
+          <div className="flex gap-1.5 px-3 pt-3 text-[10.5px] font-medium">
+            <span className="rounded-full bg-mist px-2 py-0.5 text-muted">{tr("Primi")}</span>
+            <span className="rounded-full bg-forest px-2 py-0.5 text-white">{tr("Secondi")}</span>
+          </div>
+          <div className="p-3">
+            <Pic className="aspect-[4/3] rounded-[10px]" />
+            <div className="mt-2.5 flex items-baseline justify-between gap-2">
+              <p className="text-[12.5px] font-semibold leading-tight text-ink">{dish}</p>
+              <p className="whitespace-nowrap text-[12px] font-semibold text-ink">€ 18</p>
             </div>
-          ))}
+            <p className="mt-0.5 text-[11px] leading-snug text-muted">{tr("Patate al forno e rosmarino")}</p>
+          </div>
         </div>
-        <p className="mt-3 text-[12.5px] text-muted">
-          <span className="font-medium text-ink">{placeholder}</span> <span className="font-mono text-[11px] text-faint">{src}</span>
-        </p>
-      </div>
-    );
-  }
+      ),
+    },
+    {
+      label: tr("App di consegna"),
+      mock: (
+        <div className={card}>
+          <div className="relative">
+            <Pic className="aspect-[4/3]" />
+            <span className="absolute left-2 top-2 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-ink">25–35 min</span>
+          </div>
+          <div className="p-3">
+            <p className="text-[12.5px] font-semibold leading-tight text-ink">{tr("Il tuo ristorante")}</p>
+            <p className="mt-1 flex items-center gap-1 text-[11px] text-muted">
+              <Icon name="star" size={11} stroke={2} /> 4,8 · {tr("Cucina italiana")}
+            </p>
+            <div className="mt-2.5 rounded-[8px] bg-forest py-1.5 text-center text-[11px] font-semibold text-white">{tr("Ordina")}</div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      label: tr("Instagram e Facebook"),
+      mock: (
+        <div className={card}>
+          <div className="flex items-center gap-2 px-3 py-2.5">
+            <span className="h-5 w-5 rounded-full bg-gradient-to-br from-amber-300 to-pink-500 p-[2px]"><span className="block h-full w-full rounded-full border-2 border-white bg-forest" /></span>
+            <span className="text-[11px] font-semibold text-ink">iltuoristorante</span>
+          </div>
+          <Pic className="aspect-square" />
+          <div className="px-3 py-2.5">
+            <div className="flex gap-2.5 text-ink">
+              <Icon name="heart" size={14} stroke={2} />
+              <Icon name="chat" size={14} stroke={2} />
+              <Icon name="send" size={14} stroke={2} />
+            </div>
+            <p className="mt-1.5 text-[11px] font-semibold text-ink">{tr("Piace a 248 persone")}</p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      label: tr("Google e TripAdvisor"),
+      mock: (
+        <div className={card}>
+          <div className="grid grid-cols-[2fr_1fr] gap-0.5">
+            <Pic className="aspect-square" />
+            <div className="grid grid-rows-2 gap-0.5">
+              {gallery.map((g) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={g} src={g} alt="" loading="lazy" decoding="async" className="block h-full w-full object-cover" />
+              ))}
+            </div>
+          </div>
+          <div className="p-3">
+            <p className="text-[12.5px] font-semibold leading-tight text-ink">{tr("Il tuo ristorante")}</p>
+            <p className="mt-1 flex items-center gap-1 text-[11px] text-muted">
+              4,7 <span className="flex text-amber-500">{[0, 1, 2, 3, 4].map((i) => <Icon key={i} name="star" size={10} stroke={2} />)}</span> (312)
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted">{tr("Ristorante · €€")}</p>
+            <p className="mt-1 text-[11px] font-medium text-p-green-ink">{tr("Aperto")}</p>
+          </div>
+        </div>
+      ),
+    },
+  ];
   return (
     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4" role="img" aria-label={alt}>
-      {labels.map((l, i) => (
-        <Reveal key={l} delay={i * 80}>
-          <div className="group relative aspect-[3/4] overflow-hidden rounded-[22px] bg-mist">
-            <div
-              className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
-              style={{
-                backgroundImage: `url(${src})`,
-                backgroundSize: "400% 100%",
-                backgroundPosition: `${(i / 3) * 100}% 50%`,
-              }}
-            />
-            <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/55 to-transparent" />
-            <span className="absolute bottom-4 left-4 right-4 text-[15px] font-medium text-white">{l}</span>
-          </div>
+      {uses.map((u, i) => (
+        <Reveal key={u.label} delay={i * 80} className="flex h-full flex-col">
+          <div className="flex flex-1 items-center rounded-[22px] bg-mist p-3 md:p-5">{u.mock}</div>
+          <p className="mt-3 text-[15px] font-medium text-ink">{u.label}</p>
         </Reveal>
       ))}
     </div>
@@ -197,7 +261,8 @@ function WorkRow({ items, reverse }: { items: number[]; reverse?: boolean }) {
   const loop = [...items, ...items];
   return (
     <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
-      <div className={`flex w-max items-center gap-4 pr-4 ${reverse ? "[animation:marquee_60s_linear_infinite_reverse]" : "[animation:marquee_60s_linear_infinite]"}`}>
+      {/* La durata cresce con il numero di foto, così la velocità resta la stessa (circa 8,5 secondi a foto). */}
+      <div className="flex w-max items-center gap-4 pr-4" style={{ animation: `marquee ${Math.round(items.length * 8.5)}s linear infinite${reverse ? " reverse" : ""}` }}>
         {loop.map((n, i) => (
           <div key={i} aria-hidden={i >= items.length} className="flex">
             <WorkCard n={n} src={`/images/servizi/lavori/lavoro-${String(n).padStart(2, "0")}.webp`} />
@@ -220,9 +285,9 @@ export function Portfolio({ eyebrow, title, text }: { eyebrow: string; title: Re
         </Reveal>
       </div>
       <div className="mt-12 flex flex-col gap-4">
-        {/* L'ordine alterna le pizze agli altri soggetti, così foto simili non finiscono vicine. */}
-        <WorkRow items={[1, 2, 12, 3, 13, 5, 7]} />
-        <WorkRow items={[8, 11, 4, 9, 6, 10]} reverse />
+        {/* L'ordine alterna le pizze (1-13) a piatti, drink e locali (14-29, senza la 16), così foto simili non finiscono vicine. */}
+        <WorkRow items={[1, 14, 2, 19, 12, 25, 3, 22, 13, 23, 5, 28, 7, 17, 27]} />
+        <WorkRow items={[8, 15, 11, 20, 4, 24, 9, 26, 6, 21, 10, 18, 29]} reverse />
       </div>
     </section>
   );

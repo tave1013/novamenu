@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
 import { Breadcrumbs, Faq, Hl, JsonLd } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { ArtSplit, Packages, PhotoSlot, SectionHead, Steps } from "@/components/Servizi";
+import { ArtSplit, Packages, PhotoSlot, Portfolio, SectionHead, Steps } from "@/components/Servizi";
 import { site } from "@/config/site";
 import { pageMeta } from "@/config/seo";
 import { lp } from "@/i18n/link";
@@ -142,7 +142,7 @@ export default function GestioneSocialPage() {
           <div className="anim-fade-up relative mx-auto mt-12 max-w-[1080px] md:mt-16" style={{ animationDelay: "300ms" }}>
             <PhotoSlot
               src="/images/servizi/social-01-hero.webp"
-              alt={tr("Titolare di una pizzeria che guarda sul telefono il profilo Instagram del suo locale, al bancone")}
+              alt={tr("Una tavola apparecchiata con crudi di pesce, patatine in un cestino, un cocktail rosso e calici di vino bianco")}
               label={tr("Foto social 1 · Il titolare con il profilo del locale sul telefono (16:9)")}
               className="aspect-[4/3] rounded-[28px] md:aspect-[16/9]"
             />
@@ -239,6 +239,12 @@ export default function GestioneSocialPage() {
           points={[tr("Risposte rapide a commenti e messaggi"), tr("Prenotazioni girate subito al locale"), tr("Le situazioni delicate le decidi tu")]}
         />
       </section>
+
+      <Portfolio
+        eyebrow={tr("Alcuni dei nostri lavori")}
+        title={<Hl text={tr("Contenuti che fanno venire voglia di prenotare.")} word={tr("prenotare")} />}
+        text={tr("Piatti, drink, sale ed eventi: il tipo di scatti che prepariamo per i profili dei locali che seguiamo.")}
+      />
 
       {/* Pacchetti */}
       <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
