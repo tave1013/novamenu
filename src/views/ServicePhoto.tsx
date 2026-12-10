@@ -83,7 +83,7 @@ export default function FotoVideoPage() {
               </div>
             </div>
             <div className="anim-fade-up relative" style={{ animationDelay: "200ms" }}>
-              <PhotoSlot src="/images/servizi/foto-01-set.webp" alt={tr("Una fotografa scatta un cliente a tavola mentre taglia la pizza, in sala, con la luce da studio accanto")} label={tr("Foto 1 · Il set fotografico nel locale")} className="aspect-[4/5] rounded-[28px]" />
+              <PhotoSlot src="/images/servizi/foto-01-fotografa.webp" alt={tr("Una fotografa scatta un cliente a tavola mentre taglia la pizza, in sala, con la luce da studio accanto")} label={tr("Foto 1 · Il set fotografico nel locale")} className="aspect-[4/5] rounded-[28px]" />
               <div className="absolute -left-4 top-10 hidden rounded-[18px] border border-line bg-white px-4 py-3 shadow-[0_18px_40px_-24px_rgba(0,0,0,.35)] md:block">
                 <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-faint">{tr("Nel tuo locale")}</p>
                 <p className="mt-1 text-[14.5px] font-medium text-ink">{tr("Luci, sfondi e set li portiamo noi")}</p>
@@ -115,7 +115,7 @@ export default function FotoVideoPage() {
         />
         <ArtSplit
           side="left"
-          visual={<PhotoSlot src="/images/servizi/foto-04-stagione.webp" alt={tr("Una battuta di carne cruda con scaglie di tartufo nero e un ciuffo di burrata, in un piatto bianco su un tavolo di legno scuro")} label={tr("Foto 4 · Un piatto di stagione")} className="aspect-[4/3] rounded-[24px]" />}
+          visual={<PhotoSlot src="/images/servizi/foto-04-tartare.webp" alt={tr("Una battuta di carne cruda con scaglie di tartufo nero e un ciuffo di burrata, in un piatto bianco su un tavolo di legno scuro")} label={tr("Foto 4 · Un piatto di stagione")} className="aspect-[4/3] rounded-[24px]" />}
           eyebrow={tr("Menu di stagione")}
           title={tr("Nuovo piatto in carta? Lo fotografiamo prima che arrivi in sala.")}
           text={tr("Ogni volta che cambi menu, in primavera, in estate o per le feste, torniamo a fotografare solo le novità. Il tuo menu resta sempre aggiornato, anche nelle immagini.")}
