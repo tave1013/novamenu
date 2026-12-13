@@ -1386,7 +1386,7 @@ export const en: Record<MessageKey, string> = {
   "Quanti piatti vuoi fotografare": "How many dishes you want photographed",
   "Scopri il servizio e chiedi un preventivo": "Discover the service and ask for a quote",
   "Se hai già foto e video o li facciamo noi": "Whether you already have photos and videos or we shoot them",
-  "Se ti serve aiuto con le recensioni": "Whether you need help with reviews",
+  "Se vuoi aumentare l'autorevolezza del tuo locale online": "Whether you want to build your venue's authority online",
   "Se ti servono anche video per i social": "Whether you also need videos for social media",
   "Se vuoi anche le campagne sponsorizzate": "Whether you also want paid campaigns",
   "Se vuoi solo sistemare tutto o anche la gestione mensile": "Whether you just want everything sorted or monthly management too",

@@ -269,7 +269,7 @@ export default function PresenzaOnlinePage() {
         title={tr("Partiamo da come ti trovano oggi.")}
         word={tr("oggi")}
         text={tr("Guardiamo le tue schede su Google, TripAdvisor e gli altri canali e ti proponiamo solo quello che serve davvero: una sistemata una volta sola o la gestione ogni mese.")}
-        asks={[tr("Il nome del locale e la città"), tr("Su quali canali sei già presente"), tr("Se vuoi solo sistemare tutto o anche la gestione mensile"), tr("Se ti serve aiuto con le recensioni")]}
+        asks={[tr("Il nome del locale e la città"), tr("Su quali canali sei già presente"), tr("Se vuoi solo sistemare tutto o anche la gestione mensile"), tr("Se vuoi aumentare l'autorevolezza del tuo locale online")]}
       />
       {SHOW_PACKAGES && (
         <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
