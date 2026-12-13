@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
 import { Breadcrumbs, Faq, Hl, JsonLd } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { ArtSplit, Packages, PhotoSlot, Portfolio, SectionHead, Steps } from "@/components/Servizi";
+import { ArtSplit, CustomQuote, Packages, SHOW_PACKAGES, PhotoSlot, Portfolio, SectionHead, Steps } from "@/components/Servizi";
 import { site } from "@/config/site";
 import { pageMeta } from "@/config/seo";
 import { lp } from "@/i18n/link";
@@ -19,8 +19,8 @@ export const meta = (locale: Locale): Metadata =>
 const faq = () => ([
   { q: tr("Devo darvi le password dei miei profili?"), a: tr("No. Ci aggiungi come collaboratori dalla tua pagina Meta, così pubblichiamo per conto tuo senza conoscere le tue password. Puoi toglierci l'accesso quando vuoi.") },
   { q: tr("Posso vedere i post prima che escano?"), a: tr("Sì. A inizio mese ti mandiamo il piano con i contenuti già pronti: approvi, chiedi modifiche o aggiungi idee, e solo dopo li programmiamo.") },
-  { q: tr("Le foto da dove arrivano?"), a: tr("Possiamo usare le tue, oppure organizzare uno shooting nel locale con il nostro servizio foto e video. Nel pacchetto Completo lo shooting è già incluso.") },
-  { q: tr("Rispondete anche a commenti e messaggi?"), a: tr("Sì, nei pacchetti che lo prevedono rispondiamo ai commenti e ai messaggi più semplici con il tono del tuo locale. Per prenotazioni e richieste particolari ti giriamo il messaggio.") },
+  { q: tr("Le foto da dove arrivano?"), a: tr("Possiamo usare le tue, oppure organizzare uno shooting nel locale con il nostro servizio foto e video. Se serve, lo shooting si può aggiungere allo stesso preventivo.") },
+  { q: tr("Rispondete anche a commenti e messaggi?"), a: tr("Sì, se lo includiamo nel tuo piano rispondiamo ai commenti e ai messaggi più semplici con il tono del tuo locale. Per prenotazioni e richieste particolari ti giriamo il messaggio.") },
   { q: tr("Fate anche le sponsorizzate?"), a: tr("Sì, possiamo gestire campagne a pagamento su Instagram e Facebook per un evento, un nuovo menu o la tua zona. Il budget delle campagne lo decidi tu ed è a parte.") },
   { q: tr("C'è un vincolo lungo?"), a: tr("No. Per vedere risultati serve costanza, per questo consigliamo almeno tre mesi, ma puoi fermarti quando vuoi con un mese di preavviso.") },
 ]);
@@ -166,7 +166,7 @@ export default function GestioneSocialPage() {
       {/* Cosa è compreso */}
       <section id="compreso" className="scroll-mt-24 py-14 md:py-20">
         <div className="wrap">
-          <SectionHead eyebrow={tr("Cosa è compreso")} title={<Hl text={tr("Tutto quello che serve a un profilo vivo, ogni mese.")} word={tr("vivo")} />} text={tr("Dall'idea alla pubblicazione, fino alle risposte ai clienti. Scegli il pacchetto e decidi tu quanto spazio darci.")} />
+          <SectionHead eyebrow={tr("Cosa è compreso")} title={<Hl text={tr("Tutto quello che serve a un profilo vivo, ogni mese.")} word={tr("vivo")} />} text={tr("Dall'idea alla pubblicazione, fino alle risposte ai clienti. Scegli tu cosa affidarci e quanto spazio darci.")} />
           <div className="mt-10 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
             {included().map((c, i) => (
               <Reveal key={c.t} delay={(i % 4) * 60}>
@@ -246,22 +246,30 @@ export default function GestioneSocialPage() {
         text={tr("Piatti, drink, sale ed eventi: il tipo di scatti che prepariamo per i profili dei locali che seguiamo.")}
       />
 
-      {/* Pacchetti */}
-      <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
-        <div className="wrap">
-          <SectionHead center eyebrow={tr("Pacchetti")} title={tr("Scegli quanto spazio darci, al resto pensiamo noi.")} text={tr("Puoi partire con il pacchetto base e crescere quando vedi i risultati.")} />
-          <div className="mt-12">
-            <Packages
-              note={tr("Il prezzo dipende dal numero di contenuti e dai canali: ti mandiamo un preventivo chiaro, senza vincoli lunghi.")}
-              items={[
-                { name: tr("Base"), for: tr("Un profilo sempre attivo"), price: tr("Su preventivo"), points: [tr("Piano editoriale mensile"), tr("8 contenuti tra post e caroselli"), tr("Storie nei giorni importanti"), tr("Bio e storie in evidenza in ordine")] },
-                { name: tr("Crescita"), for: tr("Più contenuti e più clienti"), price: tr("Su preventivo"), popular: true, points: [tr("Tutto quello del Base"), tr("12 contenuti con reel inclusi"), tr("Risposte a commenti e messaggi"), tr("Riepilogo mensile semplice")] },
-                { name: tr("Completo"), for: tr("Social e shooting insieme"), price: tr("Su preventivo"), points: [tr("Tutto quello del Crescita"), tr("Shooting foto e video incluso"), tr("Gestione delle sponsorizzate"), tr("Un unico referente per tutto")] },
-              ]}
-            />
+      {/* Preventivo su misura (i pacchetti sono nascosti finché SHOW_PACKAGES è false) */}
+      <CustomQuote
+        title={tr("Un piano social cucito sul tuo locale.")}
+        word={tr("tuo locale")}
+        text={tr("Partiamo da come sono i tuoi profili oggi e da dove vuoi arrivare. Ti proponiamo il piano giusto, senza pagare per cose che non ti servono.")}
+        asks={[tr("Su quali profili sei già attivo"), tr("Quanti contenuti vorresti ogni mese"), tr("Se hai già foto e video o li facciamo noi"), tr("Se vuoi anche le campagne sponsorizzate")]}
+      />
+      {SHOW_PACKAGES && (
+        <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
+          <div className="wrap">
+            <SectionHead center eyebrow={tr("Pacchetti")} title={tr("Scegli quanto spazio darci, al resto pensiamo noi.")} text={tr("Puoi partire con il pacchetto base e crescere quando vedi i risultati.")} />
+            <div className="mt-12">
+              <Packages
+                note={tr("Il prezzo dipende dal numero di contenuti e dai canali: ti mandiamo un preventivo chiaro, senza vincoli lunghi.")}
+                items={[
+                  { name: tr("Base"), for: tr("Un profilo sempre attivo"), price: tr("Su preventivo"), points: [tr("Piano editoriale mensile"), tr("8 contenuti tra post e caroselli"), tr("Storie nei giorni importanti"), tr("Bio e storie in evidenza in ordine")] },
+                  { name: tr("Crescita"), for: tr("Più contenuti e più clienti"), price: tr("Su preventivo"), popular: true, points: [tr("Tutto quello del Base"), tr("12 contenuti con reel inclusi"), tr("Risposte a commenti e messaggi"), tr("Riepilogo mensile semplice")] },
+                  { name: tr("Completo"), for: tr("Social e shooting insieme"), price: tr("Su preventivo"), points: [tr("Tutto quello del Crescita"), tr("Shooting foto e video incluso"), tr("Gestione delle sponsorizzate"), tr("Un unico referente per tutto")] },
+                ]}
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Come lavoriamo */}
       <section className="py-14 md:py-20">

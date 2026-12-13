@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Breadcrumbs, Faq, Hl, JsonLd } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { ArtSplit, FourUses, Packages, PhotoSlot, Portfolio, SectionHead, Steps } from "@/components/Servizi";
+import { ArtSplit, FourUses, CustomQuote, Packages, SHOW_PACKAGES, PhotoSlot, Portfolio, SectionHead, Steps } from "@/components/Servizi";
 import { site } from "@/config/site";
 import { pageMeta } from "@/config/seo";
 import { lp } from "@/i18n/link";
@@ -17,7 +17,7 @@ export const meta = (locale: Locale): Metadata =>
   pageMeta({ locale, page: "service", id: "foto-e-video", title: t(locale, "Servizio foto e video per ristoranti e pizzerie"), description: description(locale) });
 
 const faq = () => ([
-  { q: tr("Quante foto ricevo dopo il servizio?"), a: tr("Dipende dal pacchetto che scegli. In ogni caso ti consegniamo una raccolta di immagini varie, pensate per coprire tutti gli usi: menu, post, storie, sito e locandine. Avere contenuti diversi è quello che tiene viva la tua comunicazione nel tempo.") },
+  { q: tr("Quante foto ricevo dopo il servizio?"), a: tr("Dipende da quello che concordiamo nel preventivo. In ogni caso ti consegniamo una raccolta di immagini varie, pensate per coprire tutti gli usi: menu, post, storie, sito e locandine. Avere contenuti diversi è quello che tiene viva la tua comunicazione nel tempo.") },
   { q: tr("In quanto tempo consegnate le foto?"), a: tr("Di solito entro due settimane dallo shooting. Nei periodi più intensi, al massimo entro un mese. Ricevi tutto in digitale, ottimizzato e pronto da pubblicare.") },
   { q: tr("Realizzate anche video?"), a: tr("Sì, video brevi in verticale per Instagram e TikTok, girati mentre lavori: l'impasto, il forno, il piatto che arriva in sala. Se hai in mente un progetto video più articolato, raccontacelo quando ci sentiamo: lo valutiamo insieme.") },
   { q: tr("In quali zone lavorate?"), a: tr("Lavoriamo soprattutto tra Piemonte e Lombardia: Alessandria, Torino, Milano, Monza e le province vicine. Siamo disponibili anche per trasferte nel resto del Nord Italia: se il tuo locale è fuori da queste zone scrivici, e vediamo insieme come organizzarci.") },
@@ -77,8 +77,8 @@ export default function FotoVideoPage() {
                   {tr("Chiedi un preventivo")}
                   <Icon name="arrowRight" size={16} stroke={2} />
                 </Link>
-                <a href="#pacchetti" className="btn btn-light">
-                  {tr("Guarda i pacchetti")}
+                <a href="#preventivo" className="btn btn-light">
+                  {tr("Preventivo su misura")}
                 </a>
               </div>
             </div>
@@ -138,22 +138,30 @@ export default function FotoVideoPage() {
       />
 
 
-      {/* Pacchetti */}
-      <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
-        <div className="wrap">
-          <SectionHead center eyebrow={tr("Pacchetti")} title={tr("Scegli quello che ti serve adesso.")} text={tr("Puoi partire dal menu e aggiungere stagioni ed eventi quando servono.")} />
-          <div className="mt-12">
-            <Packages
-              note={tr("Il prezzo dipende dal numero di piatti e dalla città: ti mandiamo un preventivo chiaro, senza sorprese.")}
-              items={[
-                { name: tr("Menu"), for: tr("Tutto il menu fotografato"), price: tr("Su preventivo"), points: [tr("Shooting nel tuo locale"), tr("Fino a 15 piatti"), tr("Sfondo neutro e scatti ambientati"), tr("Foto ritoccate in alta risoluzione")] },
-                { name: tr("Stagione"), for: tr("Piatti nuovi e contenuti social"), price: tr("Su preventivo"), popular: true, points: [tr("Fino a 8 piatti nuovi"), tr("3 video brevi verticali"), tr("Foto del locale e dello staff"), tr("Caricate nel tuo menu NovaMenu")] },
-                { name: tr("Evento"), for: tr("Inaugurazioni e serate speciali"), price: tr("Su preventivo"), points: [tr("Presenza durante l'evento"), tr("Foto e video dell'atmosfera"), tr("Selezione pronta per i social"), tr("Foto per Google e TripAdvisor")] },
-              ]}
-            />
+      {/* Preventivo su misura (i pacchetti sono nascosti finché SHOW_PACKAGES è false) */}
+      <CustomQuote
+        title={tr("Ogni locale è diverso, anche il suo preventivo.")}
+        word={tr("preventivo")}
+        text={tr("Niente pacchetti uguali per tutti. Ci racconti cosa ti serve e ti prepariamo una proposta su misura: quanti piatti, quanti video e dove li userai.")}
+        asks={[tr("Quanti piatti vuoi fotografare"), tr("Se ti servono anche video per i social"), tr("Dove userai le foto: menu, app di consegna, social"), tr("Quando possiamo venire nel tuo locale")]}
+      />
+      {SHOW_PACKAGES && (
+        <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
+          <div className="wrap">
+            <SectionHead center eyebrow={tr("Pacchetti")} title={tr("Scegli quello che ti serve adesso.")} text={tr("Puoi partire dal menu e aggiungere stagioni ed eventi quando servono.")} />
+            <div className="mt-12">
+              <Packages
+                note={tr("Il prezzo dipende dal numero di piatti e dalla città: ti mandiamo un preventivo chiaro, senza sorprese.")}
+                items={[
+                  { name: tr("Menu"), for: tr("Tutto il menu fotografato"), price: tr("Su preventivo"), points: [tr("Shooting nel tuo locale"), tr("Fino a 15 piatti"), tr("Sfondo neutro e scatti ambientati"), tr("Foto ritoccate in alta risoluzione")] },
+                  { name: tr("Stagione"), for: tr("Piatti nuovi e contenuti social"), price: tr("Su preventivo"), popular: true, points: [tr("Fino a 8 piatti nuovi"), tr("3 video brevi verticali"), tr("Foto del locale e dello staff"), tr("Caricate nel tuo menu NovaMenu")] },
+                  { name: tr("Evento"), for: tr("Inaugurazioni e serate speciali"), price: tr("Su preventivo"), points: [tr("Presenza durante l'evento"), tr("Foto e video dell'atmosfera"), tr("Selezione pronta per i social"), tr("Foto per Google e TripAdvisor")] },
+                ]}
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Come lavoriamo */}
       <section className="py-14 md:py-20">

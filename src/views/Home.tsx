@@ -307,10 +307,10 @@ export default async function Home() {
           eyebrow={tr("Servizio extra")}
           title={<>{tr("Ti servono foto e video")}{" "}<span className="hl">{tr("professionali")}</span>{" "}{tr("per il tuo locale?")}</>}
           text={tr("Organizziamo shooting su misura: il nostro team viene direttamente nel tuo locale e realizza le foto dei piatti per il menu, video brevi per i social e contenuti pronti da pubblicare. È un servizio a parte, lo aggiungi solo se ti serve.")}
-          points={[tr("Pacchetti foto per i piatti del tuo menu"), tr("Video brevi per Instagram e TikTok"), tr("Contenuti pronti da pubblicare sui social")]}
+          points={[tr("Foto per i piatti del tuo menu"), tr("Video brevi per Instagram e TikTok"), tr("Contenuti pronti da pubblicare sui social")]}
         >
           <Link href={lp("/servizi/foto-e-video/")} className="link-arrow mt-6 min-h-11 text-[15px]">
-            {tr("Guarda i pacchetti o chiedi un preventivo")}
+            {tr("Scopri il servizio e chiedi un preventivo")}
             <Icon name="arrowRight" size={15} stroke={2} />
           </Link>
         </ArtSplit>

@@ -4,6 +4,7 @@ import path from "node:path";
 import Link from "next/link";
 import { Icon, type IconName } from "./Icon";
 import { Reveal } from "./Reveal";
+import { Hl } from "./ui";
 import { lp } from "@/i18n/link";
 
 const exists = (src?: string) => !!src && fs.existsSync(path.join(process.cwd(), "public", src));
@@ -170,7 +171,55 @@ export function FourUses({ src, gallery, alt }: { src: string; /** Due foto di a
   );
 }
 
+/**
+ * Preventivo su misura: prende il posto dei pacchetti, che per ora non mostriamo.
+ * A sinistra il messaggio e il pulsante, a destra le cose che ci servono per preparare la proposta.
+ */
+export function CustomQuote({ title, word, text, asks }: { title: string; word: string; text: string; asks: string[] }) {
+  return (
+    <section id="preventivo" className="scroll-mt-24 py-14 md:py-20">
+      <div className="wrap">
+        <Reveal>
+          <div className="grid gap-10 overflow-hidden rounded-[28px] bg-forest p-6 md:p-12 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
+            <div>
+              <p className="eyebrow" style={{ color: "#9fe870" }}>{tr("Preventivo su misura")}</p>
+              <h2 className="h-section mt-3 text-[#fafaf8]">
+                <Hl text={title} word={word} />
+              </h2>
+              <p className="mt-4 max-w-[520px] text-[17px] leading-relaxed text-[#b9cfa8]">{text}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Link href={lp("/contatti/")} className="btn btn-dark">
+                  {tr("Chiedi un preventivo")}
+                  <Icon name="arrowRight" size={16} stroke={2} />
+                </Link>
+                <p className="text-[14px] text-[#b9cfa8]">{tr("Gratis e senza impegno. Ti rispondiamo in giornata.")}</p>
+              </div>
+            </div>
+            <div className="rounded-[22px] bg-white/[.06] p-6 md:p-7">
+              <p className="text-[15px] font-medium text-white">{tr("Per prepararlo ci basta sapere:")}</p>
+              <ul className="mt-5 space-y-3.5">
+                {asks.map((a) => (
+                  <li key={a} className="flex gap-3 text-[15px] leading-snug text-[#dfe9d6]">
+                    <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-lime text-forest">
+                      <Icon name="check" size={12} stroke={2.6} />
+                    </span>
+                    {a}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-6 border-t border-white/10 pt-5 text-[13.5px] text-[#b9cfa8]">{tr("Nessun pacchetto fisso: paghi solo quello che ti serve davvero.")}</p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 export type Pack = { name: string; for: string; price: string; points: string[]; popular?: boolean };
+
+/** Pacchetti con prezzi: per ora nascosti nelle pagine (vedi SHOW_PACKAGES), al loro posto c'è CustomQuote. */
+export const SHOW_PACKAGES = false;
 
 export function Packages({ items, note }: { items: Pack[]; note?: string }) {
   return (

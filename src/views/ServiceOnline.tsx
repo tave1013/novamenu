@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icon";
 import { Breadcrumbs, Faq, Hl, JsonLd } from "@/components/ui";
 import { Reveal } from "@/components/Reveal";
-import { ArtSplit, Packages, SectionHead, Steps } from "@/components/Servizi";
+import { ArtSplit, CustomQuote, Packages, SHOW_PACKAGES, SectionHead, Steps } from "@/components/Servizi";
 import { site } from "@/config/site";
 import { pageMeta } from "@/config/seo";
 import { lp } from "@/i18n/link";
@@ -204,8 +204,8 @@ export default function PresenzaOnlinePage() {
                   {tr("Chiedi un preventivo")}
                   <Icon name="arrowRight" size={16} stroke={2} />
                 </Link>
-                <a href="#pacchetti" className="btn btn-light">
-                  {tr("Guarda i pacchetti")}
+                <a href="#preventivo" className="btn btn-light">
+                  {tr("Preventivo su misura")}
                 </a>
               </div>
             </div>
@@ -264,22 +264,30 @@ export default function PresenzaOnlinePage() {
         />
       </section>
 
-      {/* Pacchetti */}
-      <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
-        <div className="wrap">
-          <SectionHead center eyebrow={tr("Pacchetti")} title={tr("Si parte sistemando tutto, poi lo teniamo in ordine.")} text={tr("Puoi fare solo l'avvio, oppure lasciarci la gestione ogni mese.")} />
-          <div className="mt-12">
-            <Packages
-              note={tr("Il prezzo dipende dai canali da seguire: ti mandiamo un preventivo chiaro, senza vincoli lunghi.")}
-              items={[
-                { name: tr("Avvio"), for: tr("Tutto sistemato, una volta"), price: tr("Su preventivo"), points: [tr("Scheda Google completa e ottimizzata"), tr("Profilo TripAdvisor in ordine"), tr("Orari, foto e menu allineati"), tr("Bio e link dei social sistemati")] },
-                { name: tr("Gestione"), for: tr("Tutto in ordine, ogni mese"), price: tr("Su preventivo"), popular: true, points: [tr("Tutto quello dell'Avvio"), tr("Risposte alle recensioni"), tr("Post e foto nuove su Google"), tr("Un riepilogo mensile semplice")] },
-                { name: tr("Completo"), for: tr("Presenza online con foto e video"), price: tr("Su preventivo"), points: [tr("Tutto quello della Gestione"), tr("Shooting foto e video incluso"), tr("Contenuti per Instagram e Facebook"), tr("Un unico referente per tutto")] },
-              ]}
-            />
+      {/* Preventivo su misura (i pacchetti sono nascosti finché SHOW_PACKAGES è false) */}
+      <CustomQuote
+        title={tr("Partiamo da come ti trovano oggi.")}
+        word={tr("oggi")}
+        text={tr("Guardiamo le tue schede su Google, TripAdvisor e gli altri canali e ti proponiamo solo quello che serve davvero: una sistemata una volta sola o la gestione ogni mese.")}
+        asks={[tr("Il nome del locale e la città"), tr("Su quali canali sei già presente"), tr("Se vuoi solo sistemare tutto o anche la gestione mensile"), tr("Se ti serve aiuto con le recensioni")]}
+      />
+      {SHOW_PACKAGES && (
+        <section id="pacchetti" className="scroll-mt-24 py-14 md:py-20">
+          <div className="wrap">
+            <SectionHead center eyebrow={tr("Pacchetti")} title={tr("Si parte sistemando tutto, poi lo teniamo in ordine.")} text={tr("Puoi fare solo l'avvio, oppure lasciarci la gestione ogni mese.")} />
+            <div className="mt-12">
+              <Packages
+                note={tr("Il prezzo dipende dai canali da seguire: ti mandiamo un preventivo chiaro, senza vincoli lunghi.")}
+                items={[
+                  { name: tr("Avvio"), for: tr("Tutto sistemato, una volta"), price: tr("Su preventivo"), points: [tr("Scheda Google completa e ottimizzata"), tr("Profilo TripAdvisor in ordine"), tr("Orari, foto e menu allineati"), tr("Bio e link dei social sistemati")] },
+                  { name: tr("Gestione"), for: tr("Tutto in ordine, ogni mese"), price: tr("Su preventivo"), popular: true, points: [tr("Tutto quello dell'Avvio"), tr("Risposte alle recensioni"), tr("Post e foto nuove su Google"), tr("Un riepilogo mensile semplice")] },
+                  { name: tr("Completo"), for: tr("Presenza online con foto e video"), price: tr("Su preventivo"), points: [tr("Tutto quello della Gestione"), tr("Shooting foto e video incluso"), tr("Contenuti per Instagram e Facebook"), tr("Un unico referente per tutto")] },
+                ]}
+              />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Come lavoriamo */}
       <section className="py-14 md:py-20">
